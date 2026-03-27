@@ -1,62 +1,92 @@
-const footerLinks = [
-  "Manage your cookies",
-  "Contact us",
-  "Terms of use",
-  "Personal Data Protection Notice",
-  "Warning alert - scam / identify theft",
-  "Site map",
-  "Accessibility",
-  "Cookies policy",
+const footerSections = [
+  {
+    title: "Company",
+    links: ["About", "Careers", "Newsroom", "Contact"],
+  },
+  {
+    title: "Services",
+    links: ["AI & Data", "Cloud", "Cybersecurity", "Consulting"],
+  },
+  {
+    title: "Legal",
+    links: ["Privacy", "Terms", "Cookies", "Accessibility"],
+  },
 ];
 
-const social = [
-  { name: "Twitter", href: "#" },
-  { name: "Linkedin", href: "#" },
-  { name: "Youtube", href: "#" },
-  { name: "Instagram", href: "#" },
+const socials = [
+  { label: "X", href: "#" },
+  { label: "LinkedIn", href: "#" },
+  { label: "YouTube", href: "#" },
+  { label: "Instagram", href: "#" },
+  { label: "TikTok", href: "#" },
 ];
+
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-ss-navy-dark text-white">
-      <div className="mx-auto max-w-[1400px] px-4 py-12 md:px-8">
-        <div className="mb-10 border-b border-white/10 pb-10">
-          <p className="text-lg font-semibold leading-snug md:text-xl">
-            Sopra Steria — The world is how we shape it
-          </p>
-          <p className="mt-4 max-w-3xl text-sm text-white/80">
-            Sopra Steria, a major Tech player in Europe with 51,000 employees in
-            nearly 30 countries, is recognised for its consulting, digital
-            services and solutions.
-          </p>
+    <footer className="mt-auto border-t border-border-subtle bg-bg">
+      {/* Gradient divider line */}
+      <div
+        className="h-px w-full"
+        style={{
+          background:
+            "linear-gradient(90deg, transparent 0%, var(--accent) 20%, var(--pink) 50%, var(--cyan) 80%, transparent 100%)",
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 md:px-8">
+        <div className="grid gap-10 md:grid-cols-4">
+          {/* Brand column */}
+          <div>
+            <p className="flex items-center gap-2 text-xl font-bold tracking-tight">
+              <Logo className="h-7 w-7" />
+              <span className="text-text">Neural AI</span>
+            </p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-text-muted">
+              Building the next wave of digital experiences — consulting, AI,
+              and product innovation for a connected generation.
+            </p>
+          </div>
+
+          {/* Link columns */}
+          {footerSections.map((s) => (
+            <div key={s.title}>
+              <p className="text-xs font-semibold uppercase tracking-widest text-text-muted">
+                {s.title}
+              </p>
+              <ul className="mt-4 space-y-3">
+                {s.links.map((l) => (
+                  <li key={l}>
+                    <a
+                      href="#"
+                      className="text-sm text-text-muted transition-colors hover:text-text"
+                    >
+                      {l}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-8 md:flex-row md:justify-between">
-          <ul className="grid gap-2 text-sm sm:grid-cols-2">
-            {footerLinks.map((label) => (
-              <li key={label}>
-                <a href="#" className="text-white/90 hover:text-white hover:underline">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <ul className="flex flex-wrap gap-6 text-sm">
-            {social.map((s) => (
-              <li key={s.name}>
+
+        {/* Bottom bar */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-6 text-xs text-text-muted md:flex-row">
+          <p>© {new Date().getFullYear()} Neural AI — Demo site</p>
+          <ul className="flex flex-wrap gap-5">
+            {socials.map((s) => (
+              <li key={s.label}>
                 <a
                   href={s.href}
-                  className="text-white/90 hover:text-white hover:underline"
+                  className="transition-colors hover:text-text"
                 >
-                  {s.name}
+                  {s.label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <p className="mt-10 text-center text-xs text-white/60 md:text-left">
-          Sopra Steria © {new Date().getFullYear()} — Demo clone for educational
-          purposes only.
-        </p>
       </div>
     </footer>
   );

@@ -1,37 +1,125 @@
 @import "tailwindcss";
 
-:root {
-  --ss-navy: #00205b;
-  --ss-navy-dark: #001438;
-  --ss-red: #e30613;
-  --ss-gray-50: #f5f6f8;
-  --ss-gray-100: #e8eaef;
-  --ss-gray-600: #5c6475;
-  --ss-gray-900: #1a1d24;
-  --background: #ffffff;
-  --foreground: var(--ss-gray-900);
+/* ====================== DARK (default) ====================== */
+:root,
+.dark {
+  --bg: #09090b;
+  --bg-card: #18181b;
+  --bg-elevated: #27272a;
+  --border: #3f3f46;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --pink: #f472b6;
+  --cyan: #22d3ee;
+  --lime: #a3e635;
+  --orange: #fb923c;
+  --gradient-start: #a78bfa;
+  --gradient-mid: #f472b6;
+  --gradient-end: #22d3ee;
+  --radius: 1rem;
+  --glass-bg: rgba(24, 24, 27, 0.6);
+  --glass-border: rgba(63, 63, 70, 0.5);
+}
+
+/* ====================== LIGHT ====================== */
+.light {
+  --bg: #f8f9fc;
+  --bg-card: #ffffff;
+  --bg-elevated: #f0f1f5;
+  --border: #d4d6dd;
+  --text: #1a1d24;
+  --text-muted: #5f6368;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --pink: #db2777;
+  --cyan: #0891b2;
+  --lime: #65a30d;
+  --orange: #ea580c;
+  --gradient-start: #7c3aed;
+  --gradient-mid: #db2777;
+  --gradient-end: #0891b2;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(212, 214, 221, 0.6);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-card: var(--bg-card);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-border-subtle: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-pink: var(--pink);
+  --color-cyan: var(--cyan);
+  --color-lime: var(--lime);
+  --color-orange: var(--orange);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --color-ss-navy: #00205b;
-  --color-ss-navy-dark: #001438;
-  --color-ss-red: #e30613;
-  --color-ss-gray-50: #f5f6f8;
-  --color-ss-gray-100: #e8eaef;
-  --color-ss-gray-600: #5c6475;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-/* Focus visible for skip link & interactive elements */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 :focus-visible {
-  outline: 2px solid var(--ss-red);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* glassmorphism card */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+/* scrolling marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* subtle float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* glow pulse for hero orbs */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+.animate-glow {
+  animation: glow-pulse 4s ease-in-out infinite;
 }

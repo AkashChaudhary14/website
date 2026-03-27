@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { ThemeProvider } from "@/components/site/ThemeProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,9 +9,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Home Page - Sopra Steria (demo clone)",
+  title: "Neural AI — Tech for the next generation",
   description:
-    "Demo recreation of the Sopra Steria corporate website structure and layout for local development.",
+    "Neural AI builds tomorrow's digital experiences — consulting, AI, and product innovation for a connected world.",
 };
 
 export default function RootLayout({
@@ -19,8 +20,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    <html lang="en" className={`${inter.variable} dark antialiased`}>
+      <body className="min-h-dvh flex flex-col font-sans transition-colors duration-300">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }
